@@ -1,0 +1,29 @@
+@model List<Appointment>
+@{
+    ViewData["Title"] = "Appointments";
+    var active = ViewBag.ActiveStatus as AppointmentStatus?;
+    var statuses = Enum.GetValues<AppointmentStatus>();
+}
+<section class="page-heading"><div><p class="eyebrow">VISIT SCHEDULE</p><h1>Appointments</h1><p class="muted">A clear view of every scheduled and completed visit.</p></div><a class="button button-primary" asp-action="Book">＋ Book appointment</a></section>
+<section class="panel">
+    <nav class="filters" aria-label="Filter appointments by status">
+        <a class="@(active is null ? "on" : "")" asp-action="Index">All visits</a>
+        @foreach (var status in statuses)
+        {
+            <a class="@(active == status ? "on" : "")" asp-action="Index" asp-route-status="@status">@status</a>
+        }
+    </nav>
+    @if (Model.Count == 0)
+    {
+        <div class="empty-state"><span class="empty-icon">▣</span><h3>No appointments here</h3><p>There are no visits matching this view.</p><a class="button button-outline" asp-action="Book">Schedule a visit</a></div>
+    }
+    else
+    {
+        <div class="table-wrap"><table><thead><tr><th>APPOINTMENT</th><th>DATE &amp; TIME</th><th>PATIENT</th><th>DOCTOR</th><th>STATUS</th><th>FEE</th></tr></thead><tbody>
+        @foreach (var appointment in Model)
+        {
+            <tr><td><a class="row-link" asp-action="Details" asp-route-id="@appointment.Id">#@appointment.Id</a></td><td>@appointment.AppointmentTime.ToString("dd MMM yyyy, hh:mm tt")</td><td>@appointment.Patient?.Name</td><td>@appointment.Doctor?.Name</td><td><partial name="_StatusBadge" model="appointment.Status" /></td><td>₹@appointment.Fee.ToString("N2")</td></tr>
+        }
+        </tbody></table></div>
+    }
+</section>

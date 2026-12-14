@@ -1,0 +1,19 @@
+@model BookAppointmentViewModel
+@{ ViewData["Title"] = "Book appointment"; }
+<section class="page-heading"><div><p class="eyebrow">NEW VISIT</p><h1>Book an appointment</h1><p class="muted">Choose a clinician, patient and a convenient time.</p></div></section>
+<section class="booking-layout">
+    <div class="form-panel booking-panel">
+        <form method="post" asp-action="Book">
+            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+            <div class="form-grid">
+                <div class="field field-wide"><label asp-for="DoctorId"></label><select asp-for="DoctorId" asp-items="Model.Doctors"><option value="">-- choose a doctor --</option></select><span asp-validation-for="DoctorId" class="field-error"></span></div>
+                <div class="field field-wide"><label asp-for="PatientId"></label><select asp-for="PatientId" asp-items="Model.Patients"><option value="">-- choose a patient --</option></select><span asp-validation-for="PatientId" class="field-error"></span></div>
+                <div class="field"><label asp-for="Date"></label><input asp-for="Date" type="date" min="@DateTime.Today.ToString("yyyy-MM-dd")" /><span asp-validation-for="Date" class="field-error"></span></div>
+                <div class="field"><label asp-for="Time"></label><select asp-for="Time" asp-items="Model.TimeSlots"><option value="">-- choose a time --</option></select><span asp-validation-for="Time" class="field-error"></span></div>
+                <div class="field field-wide"><label asp-for="Reason"></label><textarea asp-for="Reason" rows="4" placeholder="Briefly describe the reason for this visit"></textarea><span asp-validation-for="Reason" class="field-error"></span></div>
+            </div>
+            <div class="form-actions"><button class="button button-primary" type="submit">Confirm appointment <span>→</span></button><a class="button button-outline" asp-action="Index">Cancel</a></div>
+        </form>
+    </div>
+    <aside class="booking-note"><span class="note-icon">✳</span><p class="eyebrow">GOOD TO KNOW</p><h2>A little planning goes a long way.</h2><p>Appointments are available in 30-minute slots, from 9:00 AM to 4:30 PM. Your doctor's consultation fee is saved with the booking.</p><div class="note-rule"></div><p class="note-small">Need to change the visit later? You can update its status from the appointment details page.</p></aside>
+</section>

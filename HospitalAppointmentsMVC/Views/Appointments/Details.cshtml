@@ -1,0 +1,35 @@
+@model Appointment
+@{
+    ViewData["Title"] = $"Appointment #{Model.Id}";
+    var next = (List<AppointmentStatus>)ViewBag.NextSteps;
+}
+<section class="page-heading"><div><p class="eyebrow">VISIT DETAILS</p><h1>Appointment <span class="heading-muted">#@Model.Id</span></h1></div><partial name="_StatusBadge" model="Model.Status" /></section>
+<section class="details-layout">
+    <article class="panel details-panel"><div class="panel-heading"><div><p class="eyebrow">APPOINTMENT SUMMARY</p><h2>@Model.Patient?.Name</h2></div></div>
+        <dl class="details-list">
+            <div><dt>Date &amp; time</dt><dd>@Model.AppointmentTime.ToString("dddd, dd MMM yyyy · hh:mm tt")</dd></div>
+            <div><dt>Doctor</dt><dd>@Model.Doctor?.Name <span class="muted">· @Model.Doctor?.Specialization</span></dd></div>
+            <div><dt>Patient</dt><dd>@Model.Patient?.Name <span class="muted">· age @Model.Patient?.Age · @Model.Patient?.Phone</span></dd></div>
+            <div><dt>Reason for visit</dt><dd>@Model.Reason</dd></div>
+            <div><dt>Consultation fee</dt><dd>₹@Model.Fee.ToString("N2")</dd></div>
+            <div><dt>Booked on</dt><dd>@Model.CreatedAt.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt")</dd></div>
+        </dl>
+    </article>
+    <aside class="panel status-panel"><p class="eyebrow">VISIT STATUS</p><h2>Update appointment</h2>
+        @if (next.Count == 0)
+        {
+            <p class="muted">This appointment is <strong>@Model.Status</strong>. It is final and can't be changed.</p>
+        }
+        else
+        {
+            <p class="muted">Move this visit to its next step.</p>
+            <form method="post" asp-action="UpdateStatus" asp-route-id="@Model.Id" class="status-actions">
+                @foreach (var status in next)
+                {
+                    <button class="button @(status == AppointmentStatus.Cancelled ? "button-outline" : "button-primary")" type="submit" name="newStatus" value="@status">Mark as @status</button>
+                }
+            </form>
+        }
+    </aside>
+</section>
+<p class="back-link"><a asp-action="Index">← Back to appointments</a></p>

@@ -1,0 +1,15 @@
+@model PatientFormViewModel
+@{ ViewData["Title"] = Model.IsNew ? "Add patient" : "Edit patient"; }
+<section class="page-heading"><div><p class="eyebrow">PATIENT DIRECTORY</p><h1>@ViewData["Title"]</h1><p class="muted">Add patient details to your clinic directory.</p></div></section>
+<section class="form-panel">
+    <form method="post" asp-action="@(Model.IsNew ? "Create" : "Edit")" asp-route-id="@(Model.IsNew ? null : Model.Id)">
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+        <input type="hidden" asp-for="Id" />
+        <div class="form-grid">
+            <div class="field"><label asp-for="Name"></label><input asp-for="Name" autocomplete="name" placeholder="e.g. Meera Iyer" /><span asp-validation-for="Name" class="field-error"></span></div>
+            <div class="field"><label asp-for="Phone"></label><input asp-for="Phone" type="tel" maxlength="10" inputmode="numeric" placeholder="10-digit phone number" /><span asp-validation-for="Phone" class="field-error"></span></div>
+            <div class="field"><label asp-for="Age"></label><input asp-for="Age" type="number" min="0" max="120" /><span asp-validation-for="Age" class="field-error"></span></div>
+        </div>
+        <div class="form-actions"><button class="button button-primary" type="submit">@(Model.IsNew ? "Add patient" : "Save changes")</button><a class="button button-outline" asp-action="Index">Cancel</a></div>
+    </form>
+</section>

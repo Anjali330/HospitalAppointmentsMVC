@@ -1,0 +1,30 @@
+﻿@model DashboardViewModel
+@{
+    ViewData["Title"] = "Overview";
+}
+<section class="welcome-row">
+    <div><p class="eyebrow">YOUR CLINIC AT A GLANCE</p><h1>Good care starts with<br /><span>being in sync.</span></h1><p class="muted">A calm, clear view of today's clinic activity.</p></div>
+    <a class="button button-primary" asp-controller="Appointments" asp-action="Book">＋ Schedule a visit</a>
+</section>
+<section class="metric-grid" aria-label="Clinic summary">
+    <article class="metric-card"><span class="metric-icon teal">♧</span><span class="metric-label">Doctors</span><strong>@Model.DoctorCount</strong><small>Active practitioners</small></article>
+    <article class="metric-card"><span class="metric-icon violet">♙</span><span class="metric-label">Patients</span><strong>@Model.PatientCount</strong><small>In your directory</small></article>
+    <article class="metric-card"><span class="metric-icon amber">▣</span><span class="metric-label">Today's visits</span><strong>@Model.TodayCount</strong><small>Scheduled for today</small></article>
+    <article class="metric-card"><span class="metric-icon green">₹</span><span class="metric-label">Fees collected</span><strong class="metric-money">₹@Model.FeesCollected.ToString("N2")</strong><small>Completed appointments</small></article>
+</section>
+<section class="panel">
+    <div class="panel-heading"><div><p class="eyebrow">LATEST ACTIVITY</p><h2>Recent appointments</h2></div><a class="text-link" asp-controller="Appointments" asp-action="Index">All appointments <span>→</span></a></div>
+    @if (Model.RecentAppointments.Count == 0)
+    {
+        <div class="empty-state"><span class="empty-icon">▣</span><h3>Your schedule is ready</h3><p>No appointments yet. Book the first visit to get started.</p><a class="button button-outline" asp-controller="Appointments" asp-action="Book">Book an appointment</a></div>
+    }
+    else
+    {
+        <div class="table-wrap"><table><thead><tr><th>APPOINTMENT</th><th>PATIENT</th><th>DOCTOR</th><th>DATE &amp; TIME</th><th>STATUS</th><th>FEE</th></tr></thead><tbody>
+        @foreach (var appointment in Model.RecentAppointments)
+        {
+            <tr><td><a class="row-link" asp-controller="Appointments" asp-action="Details" asp-route-id="@appointment.Id">#@appointment.Id</a></td><td>@appointment.Patient?.Name</td><td>@appointment.Doctor?.Name</td><td>@appointment.AppointmentTime.ToString("dd MMM yyyy, hh:mm tt")</td><td><partial name="_StatusBadge" model="appointment.Status" /></td><td>₹@appointment.Fee.ToString("N2")</td></tr>
+        }
+        </tbody></table></div>
+    }
+</section>

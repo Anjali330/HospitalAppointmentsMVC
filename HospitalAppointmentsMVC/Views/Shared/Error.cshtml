@@ -1,0 +1,12 @@
+﻿@model ErrorViewModel
+@{ ViewData["Title"] = "Something went wrong"; }
+<section class="form-panel">
+    <p class="eyebrow">WE COULDN'T COMPLETE THAT</p>
+    <h1>Something went wrong</h1>
+    <p class="muted">Please try again. If the problem continues, share this request ID with your clinic administrator.</p>
+    @if (Model.ShowRequestId)
+    {
+        <p><code>@Model.RequestId</code></p>
+    }
+    <a class="button button-primary" asp-controller="Home" asp-action="Index">Back to overview</a>
+</section>

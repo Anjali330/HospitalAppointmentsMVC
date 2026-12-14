@@ -1,0 +1,38 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · Carepoint</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="app-shell">
+        <div class="content-shell">
+            <header class="topbar">
+                <div class="topbar-inner">
+                    <a class="brand" asp-controller="Home" asp-action="Index"><span class="brand-mark">+</span><span>carepoint<small>CLINIC MANAGEMENT</small></span></a>
+                    <nav class="main-nav" aria-label="Main navigation">
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" ? "active" : "")" asp-controller="Home" asp-action="Index">Overview</a>
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Appointments" ? "active" : "")" asp-controller="Appointments" asp-action="Index">Appointments</a>
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Doctors" ? "active" : "")" asp-controller="Doctors" asp-action="Index">Doctors</a>
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Patients" ? "active" : "")" asp-controller="Patients" asp-action="Index">Patients</a>
+                    </nav>
+                    <a class="button button-primary button-small header-book" asp-controller="Appointments" asp-action="Book"><span>＋</span> Book visit</a>
+                </div>
+            </header>
+            <div class="page-ribbon"><div class="page-ribbon-inner"><div><span class="topbar-kicker">CAREPOINT <span class="crumb-separator">/</span> CLINIC</span><strong>@ViewData["Title"]</strong></div><span class="clinic-status"><span class="online-dot"></span> Clinic workspace</span></div></div>
+            <main role="main" class="page-content">
+                @if (TempData["Success"] is string success) { <div class="flash ok" role="status">✓ @success</div> }
+                @if (TempData["Error"] is string error) { <div class="flash err" role="alert">! @error</div> }
+                @RenderBody()
+            </main>
+            <footer class="app-footer"><span>Carepoint Clinic</span><span>Appointment management · @DateTime.Now.Year</span></footer>
+        </div>
+    </div>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

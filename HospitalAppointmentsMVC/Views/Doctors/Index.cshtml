@@ -1,0 +1,18 @@
+@model List<Doctor>
+@{ ViewData["Title"] = "Doctors"; }
+<section class="page-heading"><div><p class="eyebrow">CARE TEAM</p><h1>Your doctors</h1><p class="muted">The clinicians who make every visit count.</p></div><a class="button button-primary" asp-action="Create">＋ Add doctor</a></section>
+<section class="panel">
+    @if (Model.Count == 0)
+    {
+        <div class="empty-state"><h3>No doctors yet</h3><p>Add a doctor to start scheduling appointments.</p><a class="button button-primary" asp-action="Create">Add doctor</a></div>
+    }
+    else
+    {
+        <div class="table-wrap"><table><thead><tr><th>DOCTOR</th><th>SPECIALIZATION</th><th>CONSULTATION FEE</th><th class="actions-heading">ACTIONS</th></tr></thead><tbody>
+        @foreach (var doctor in Model)
+        {
+            <tr><td><span class="person-cell"><span class="avatar doctor-avatar">@doctor.Name.TrimStart().TrimStart("Dr. ".ToCharArray()).FirstOrDefault()</span><strong>@doctor.Name</strong></span></td><td><span class="specialty-tag">@doctor.Specialization</span></td><td>₹@doctor.Fee.ToString("N2")</td><td class="row-actions"><a asp-action="Edit" asp-route-id="@doctor.Id">Edit</a><a class="danger-link" asp-action="Delete" asp-route-id="@doctor.Id">Delete</a></td></tr>
+        }
+        </tbody></table></div>
+    }
+</section>

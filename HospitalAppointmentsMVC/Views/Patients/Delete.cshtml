@@ -1,0 +1,15 @@
+@model Patient
+@{ ViewData["Title"] = "Delete patient"; var count = (int)ViewBag.AppointmentCount; }
+<section class="page-heading"><div><p class="eyebrow">PATIENT DIRECTORY</p><h1>Remove patient</h1><p class="muted">Review this patient before removing them from the directory.</p></div></section>
+<section class="form-panel confirmation-panel"><div class="confirm-icon">!</div><h2>Delete @Model.Name?</h2><p>@Model.Phone · Age @Model.Age</p>
+@if (count > 0)
+{
+    <div class="inline-notice">This patient has @count appointment(s), so they can't be deleted.</div>
+    <a class="button button-outline" asp-action="Index">← Back to patients</a>
+}
+else
+{
+    <p class="muted">This action cannot be undone.</p>
+    <form method="post" asp-action="Delete" asp-route-id="@Model.Id" class="form-actions"><button class="button button-danger" type="submit">Yes, delete patient</button><a class="button button-outline" asp-action="Index">No, go back</a></form>
+}
+</section>
